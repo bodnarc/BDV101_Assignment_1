@@ -1,0 +1,192 @@
+Books API 
+    GET /books
+        Description: 
+            returns all books
+        Response: 
+        [
+            {
+                "id":1,
+                "title":"Mice of Men",
+                "author":"John Steinbeck",
+                "publication_date":"2006-01-26",
+                "ISBN":"9780141023571"
+            }
+        ]
+        Status Codes: 
+            200 ok
+
+    POST /books
+        Description: 
+            Creates a new book 
+        Request Body:
+            {
+                "title":"string",
+                "author":"string",
+                "publication_date":"YYYY-MM-DD", 
+                "ISBN":"string"
+            }
+        Status Codes: 
+            201 Created 
+            400 Bad Request 
+    
+    PUT /books/:id
+        Desription: 
+            updates a book by id
+        
+          Request Body:
+            {
+                "title":"string"(optional),
+                "author":"string"(optional),
+                "publication_date":"YYYY-MM-DD"(optional),
+                "ISBN":"string"(optional)
+            }
+            Response Body:
+            {
+                "title":"string",
+                "author":"string",
+                "publication_date":"YYYY-MM-DD", 
+                "ISBN":"string"
+            }
+            Status Codes: 
+            200 ok
+            404 Not Found
+        
+        DELETE /books/:id
+            Description: 
+                deletes a book by id
+            
+            Response: 
+            {
+               "message":"Book deleted successfully"
+            }
+            Status Codes: 
+            200 Ok 
+            404 Not Found
+
+Authors API 
+    GET /authors
+        Description: 
+            returns all authors
+        Response: 
+        [
+            {
+                "id":1,
+                "name":"John Steinbeck",
+                "books":["of Mice and men",
+                        "Grapes of Wrath",
+                        "East of Eden"],
+                "bio":" A Nobel prize winner, he is called a giant of american literature."
+            }
+        ]
+        Status Codes: 
+            200 ok
+
+    POST /authors
+        Description: 
+            Creates a new author
+        Request Body:
+            {
+                
+                "name":"string",
+                "books":["string","string"], 
+                "bio":"string"
+            }
+        Status Codes: 
+            201 Created 
+            400 Bad Request 
+    
+    PUT /authors/:id
+        Description: 
+            updates a author by id
+        
+          Request Body:
+            {
+                
+                "name":"string"(optional),
+                "books":["string","string"](optional),
+                "bio":"string"(optional)
+            }
+            Response Body:
+            {
+               "name":"string",
+                "books":["string","string"], 
+                "bio":"string"
+            }
+            Status Codes: 
+            200 ok
+            404 Not Found
+        
+        DELETE /authors/:id
+            Description: 
+                deletes a author by id
+            
+            Respons: 
+            {
+               "message":'author deleted successfully'
+            }
+            Status Codes: 
+            200 Ok 
+            404 Not Found
+Users API 
+    GET /users
+        Description: 
+            returns all users
+        Response: 
+        [
+            {
+                "id":1,
+                "name":"user1",
+                "email":"user1@gmail.com",
+                "books":["Of Mice and Men","Grapes of Wrath","East of Eden"]
+            }
+        ]
+        Status Codes: 
+            200 ok
+
+    POST /users
+        Description: 
+            Creates a new user
+        Request Body:
+            {
+                
+                "name":"string",
+                "email":"string",
+                "books":["string","string"]
+                
+            }
+        Status Codes: 
+            201 Created 
+            400 Bad Request 
+    
+    PUT /users/:id
+        Desription: 
+            updates a user by id
+        
+          Request Body:
+            {
+                
+                "name":"string"(optional),
+                "email":"string"(optional),
+                "books":["string","string"](optional)
+            }
+            Response Body:
+            {
+                "name":"string",
+                "email":"string",
+                "books":["string","string"]
+            }
+            Status Codes: 
+            200 ok
+            404 Not Found
+        
+        DELETE /users/:id
+            Description: 
+                deletes a user by id
+            
+            Response: 
+            {
+               "message":'user deleted successfully'
+            }
+            Status Codes: 
+            200 Ok 
+            404 Not Found
